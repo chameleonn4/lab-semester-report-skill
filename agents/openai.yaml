@@ -1,0 +1,6 @@
+interface:
+  display_name: "Lab Semester Report"
+  short_description: "Turn a semester's finished work into a 20-minute HTML report"
+  default_prompt: "Use $lab-semester-report to read my chosen agents' chat history, help me pick what I got done this semester, and build my single-file HTML semester report with images, the Gantt chart comparison and a keyword wall."
+policy:
+  allow_implicit_invocation: true

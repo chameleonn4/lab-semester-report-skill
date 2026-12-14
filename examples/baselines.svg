@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect width="1000" height="560" fill="#ffffff"/>
+<circle cx="340" cy="52" r="13" fill="#ffffff" stroke="#9a9ba0" stroke-width="5"/><text x="364" y="64" font-size="32" fill="#1d1e21">论文报告</text>
+<circle cx="560" cy="52" r="13" fill="#c4321f"/><text x="584" y="64" font-size="32" fill="#1d1e21">我们复现</text>
+<line x1="330.0" y1="100" x2="330.0" y2="470" stroke="#e3e3e6" stroke-width="2"/>
+<text x="330.0" y="512" font-size="28" fill="#55565b" text-anchor="middle">64</text>
+<line x1="420.0" y1="100" x2="420.0" y2="470" stroke="#e3e3e6" stroke-width="2"/>
+<text x="420.0" y="512" font-size="28" fill="#55565b" text-anchor="middle">66</text>
+<line x1="510.0" y1="100" x2="510.0" y2="470" stroke="#e3e3e6" stroke-width="2"/>
+<text x="510.0" y="512" font-size="28" fill="#55565b" text-anchor="middle">68</text>
+<line x1="600.0" y1="100" x2="600.0" y2="470" stroke="#e3e3e6" stroke-width="2"/>
+<text x="600.0" y="512" font-size="28" fill="#55565b" text-anchor="middle">70</text>
+<line x1="690.0" y1="100" x2="690.0" y2="470" stroke="#e3e3e6" stroke-width="2"/>
+<text x="690.0" y="512" font-size="28" fill="#55565b" text-anchor="middle">72</text>
+<line x1="780.0" y1="100" x2="780.0" y2="470" stroke="#e3e3e6" stroke-width="2"/>
+<text x="780.0" y="512" font-size="28" fill="#55565b" text-anchor="middle">74</text>
+<line x1="870.0" y1="100" x2="870.0" y2="470" stroke="#e3e3e6" stroke-width="2"/>
+<text x="870.0" y="512" font-size="28" fill="#55565b" text-anchor="middle">76</text>
+<line x1="960.0" y1="100" x2="960.0" y2="470" stroke="#e3e3e6" stroke-width="2"/>
+<text x="960.0" y="512" font-size="28" fill="#55565b" text-anchor="middle">78</text>
+<text x="960" y="548" font-size="26" fill="#55565b" text-anchor="end">BCI IV-2a 被试内平均准确率（%）</text>
+<text x="306" y="172" font-size="34" fill="#1d1e21" text-anchor="end">EEGNet</text>
+<line x1="802.5" y1="160" x2="852.0" y2="160" stroke="#9a9ba0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="852.0" cy="160" r="14" fill="#ffffff" stroke="#9a9ba0" stroke-width="5"/>
+<circle cx="802.5" cy="160" r="14" fill="#c4321f" stroke="#ffffff" stroke-width="2"/>
+<text x="796.5" y="132" font-size="30" fill="#1d1e21" text-anchor="middle">74.5</text>
+<text x="878.0" y="170" font-size="28" fill="#55565b" text-anchor="start">差 1.1</text>
+<text x="306" y="302" font-size="34" fill="#1d1e21" text-anchor="end">ShallowConvNet</text>
+<line x1="694.5" y1="290" x2="766.5" y2="290" stroke="#9a9ba0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="766.5" cy="290" r="14" fill="#ffffff" stroke="#9a9ba0" stroke-width="5"/>
+<circle cx="694.5" cy="290" r="14" fill="#c4321f" stroke="#ffffff" stroke-width="2"/>
+<text x="688.5" y="262" font-size="30" fill="#1d1e21" text-anchor="middle">72.1</text>
+<text x="792.5" y="300" font-size="28" fill="#55565b" text-anchor="start">差 1.6</text>
+<text x="306" y="432" font-size="34" fill="#1d1e21" text-anchor="end">FBCSP+SVM</text>
+<line x1="474.0" y1="420" x2="501.0" y2="420" stroke="#9a9ba0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="501.0" cy="420" r="14" fill="#ffffff" stroke="#9a9ba0" stroke-width="5"/>
+<circle cx="474.0" cy="420" r="14" fill="#c4321f" stroke="#ffffff" stroke-width="2"/>
+<text x="468.0" y="392" font-size="30" fill="#1d1e21" text-anchor="middle">67.2</text>
+<text x="527.0" y="430" font-size="28" fill="#55565b" text-anchor="start">差 0.6</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect width="1000" height="420" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#55565b"/></marker></defs>
+<rect x="14" y="60" width="210" height="150" rx="14" fill="#f3f3f5" stroke="#9a9ba0" stroke-width="3"/>
+<text x="119" y="126" font-size="38" font-weight="700" fill="#1d1e21" text-anchor="middle">原始脑电</text>
+<text x="119" y="172" font-size="30" fill="#55565b" text-anchor="middle">四个数据集</text>
+<rect x="268" y="60" width="210" height="150" rx="14" fill="#f3f3f5" stroke="#9a9ba0" stroke-width="3"/>
+<text x="373" y="126" font-size="38" font-weight="700" fill="#1d1e21" text-anchor="middle">预处理</text>
+<text x="373" y="172" font-size="30" fill="#55565b" text-anchor="middle">滤波 · 分段</text>
+<path d="M228 135H262" stroke="#55565b" stroke-width="4" marker-end="url(#a)"/>
+<rect x="522" y="60" width="210" height="150" rx="14" fill="#f3f3f5" stroke="#9a9ba0" stroke-width="3"/>
+<text x="627" y="126" font-size="38" font-weight="700" fill="#1d1e21" text-anchor="middle">划分</text>
+<text x="627" y="172" font-size="30" fill="#55565b" text-anchor="middle">被试内/跨被试</text>
+<path d="M482 135H516" stroke="#55565b" stroke-width="4" marker-end="url(#a)"/>
+<rect x="776" y="60" width="210" height="150" rx="14" fill="#fbe9e6" stroke="#c4321f" stroke-width="3"/>
+<text x="881" y="126" font-size="38" font-weight="700" fill="#1d1e21" text-anchor="middle">分类评测</text>
+<text x="881" y="172" font-size="30" fill="#55565b" text-anchor="middle">统一接口</text>
+<path d="M736 135H770" stroke="#55565b" stroke-width="4" marker-end="url(#a)"/>
+<path d="M34 262v24H966 v-24" fill="none" stroke="#9a9ba0" stroke-width="3"/>
+<path d="M500 286v26" stroke="#9a9ba0" stroke-width="3"/>
+<rect x="250" y="314" width="500" height="74" rx="37" fill="#1d1e21"/>
+<text x="500" y="363" font-size="32" fill="#ffffff" text-anchor="middle">一个 config.yaml 管全部环节</text>
+</svg>

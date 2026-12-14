@@ -1,0 +1,4 @@
+model,setting,accuracy_mean,accuracy_std
+EEGNet,within,74.5,1.2
+ShallowConvNet,within,72.9,1.6
+FBCSP+SVM,within,70.3,0.9

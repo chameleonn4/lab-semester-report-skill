@@ -1,0 +1,13 @@
+{
+  "period": {"since": "2026-09-07", "until": "2027-01-10", "counted_until": "2027-01-10", "timezone": "UTC+08:00"},
+  "sessions": 132,
+  "user_messages": 2410,
+  "active_days": 61,
+  "workdays": 85,
+  "weekend_active_days": 9,
+  "longest_streak_days": 14,
+  "longest_streak_end": "2026-11-13",
+  "busiest_day": {"date": "2026-11-03", "user_messages": 186},
+  "latest_message": {"time": "01:12", "date": "2026-12-19", "after_midnight": true},
+  "projects_with_2plus_sessions": 4
+}

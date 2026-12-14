@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect width="1000" height="520" fill="#ffffff"/>
+<rect x="16" y="16" width="968" height="488" rx="16" fill="#f7f7f8" stroke="#e3e3e6" stroke-width="2"/>
+<text x="48" y="74" font-size="34" font-weight="700" fill="#1d1e21">GPU 预约 · 本周</text>
+<rect x="776" y="40" width="176" height="50" rx="25" fill="#c4321f"/><text x="864" y="75" font-size="28" fill="#ffffff" text-anchor="middle">+ 预约</text>
+<text x="227" y="134" font-size="28" fill="#55565b" text-anchor="middle">周一</text>
+<text x="341" y="134" font-size="28" fill="#55565b" text-anchor="middle">周二</text>
+<text x="455" y="134" font-size="28" fill="#55565b" text-anchor="middle">周三</text>
+<text x="569" y="134" font-size="28" fill="#55565b" text-anchor="middle">周四</text>
+<text x="683" y="134" font-size="28" fill="#55565b" text-anchor="middle">周五</text>
+<text x="797" y="134" font-size="28" fill="#55565b" text-anchor="middle">周六</text>
+<text x="911" y="134" font-size="28" fill="#55565b" text-anchor="middle">周日</text>
+<text x="48" y="206" font-size="30" fill="#1d1e21">GPU 0</text>
+<rect x="174" y="162" width="106" height="72" rx="8" fill="#ffffff" stroke="#e3e3e6" stroke-width="2"/>
+<rect x="288" y="162" width="106" height="72" rx="8" fill="#ffffff" stroke="#e3e3e6" stroke-width="2"/>
+<rect x="402" y="162" width="106" height="72" rx="8" fill="#ffffff" stroke="#e3e3e6" stroke-width="2"/>
+<rect x="516" y="162" width="106" height="72" rx="8" fill="#ffffff" stroke="#e3e3e6" stroke-width="2"/>
+<rect x="630" y="162" width="106" height="72" rx="8" fill="#ffffff" stroke="#e3e3e6" stroke-width="2"/>
+<rect x="744" y="162" width="106" height="72" rx="8" fill="#ffffff" stroke="#e3e3e6" stroke-width="2"/>
+<rect x="858" y="162" width="106" height="72" rx="8" fill="#ffffff" stroke="#e3e3e6" stroke-width="2"/>
+<rect x="174" y="162" width="448" height="72" rx="10" fill="#fbe9e6"/>
+<rect x="174" y="162" width="8" height="72" rx="4" fill="#c4321f"/>
+<text x="196" y="208" font-size="28" fill="#1d1e21">A 同学</text>
+<text x="48" y="294" font-size="30" fill="#1d1e21">GPU 1</text>
+<rect x="174" y="250" width="106" height="72" rx="8" fill="#ffffff" stroke="#e3e3e6" stroke-width="2"/>
+<rect x="288" y="250" width="106" height="72" rx="8" fill="#ffffff" stroke="#e3e3e6" stroke-width="2"/>
+<rect x="402" y="250" width="106" height="72" rx="8" fill="#ffffff" stroke="#e3e3e6" stroke-width="2"/>
+<rect x="516" y="250" width="106" height="72" rx="8" fill="#ffffff" stroke="#e3e3e6" stroke-width="2"/>
+<rect x="630" y="250" width="106" height="72" rx="8" fill="#ffffff" stroke="#e3e3e6" stroke-width="2"/>
+<rect x="744" y="250" width="106" height="72" rx="8" fill="#ffffff" stroke="#e3e3e6" stroke-width="2"/>
+<rect x="858" y="250" width="106" height="72" rx="8" fill="#ffffff" stroke="#e3e3e6" stroke-width="2"/>
+<rect x="288" y="250" width="220" height="72" rx="10" fill="#fbe9e6"/>
+<rect x="288" y="250" width="8" height="72" rx="4" fill="#c4321f"/>
+<text x="310" y="296" font-size="28" fill="#1d1e21">B</text>
+<rect x="630" y="250" width="334" height="72" rx="10" fill="#fbe9e6"/>
+<rect x="630" y="250" width="8" height="72" rx="4" fill="#c4321f"/>
+<text x="652" y="296" font-size="28" fill="#1d1e21">C 同学</text>
+<text x="48" y="382" font-size="30" fill="#1d1e21">GPU 2</text>
+<rect x="174" y="338" width="106" height="72" rx="8" fill="#ffffff" stroke="#e3e3e6" stroke-width="2"/>
+<rect x="288" y="338" width="106" height="72" rx="8" fill="#ffffff" stroke="#e3e3e6" stroke-width="2"/>
+<rect x="402" y="338" width="106" height="72" rx="8" fill="#ffffff" stroke="#e3e3e6" stroke-width="2"/>
+<rect x="516" y="338" width="106" height="72" rx="8" fill="#ffffff" stroke="#e3e3e6" stroke-width="2"/>
+<rect x="630" y="338" width="106" height="72" rx="8" fill="#ffffff" stroke="#e3e3e6" stroke-width="2"/>
+<rect x="744" y="338" width="106" height="72" rx="8" fill="#ffffff" stroke="#e3e3e6" stroke-width="2"/>
+<rect x="858" y="338" width="106" height="72" rx="8" fill="#ffffff" stroke="#e3e3e6" stroke-width="2"/>
+<rect x="174" y="338" width="220" height="72" rx="10" fill="#fbe9e6"/>
+<rect x="174" y="338" width="8" height="72" rx="4" fill="#c4321f"/>
+<text x="196" y="384" font-size="28" fill="#1d1e21">D</text>
+<text x="48" y="470" font-size="30" fill="#1d1e21">GPU 3</text>
+<rect x="174" y="426" width="106" height="72" rx="8" fill="#ffffff" stroke="#e3e3e6" stroke-width="2"/>
+<rect x="288" y="426" width="106" height="72" rx="8" fill="#ffffff" stroke="#e3e3e6" stroke-width="2"/>
+<rect x="402" y="426" width="106" height="72" rx="8" fill="#ffffff" stroke="#e3e3e6" stroke-width="2"/>
+<rect x="516" y="426" width="106" height="72" rx="8" fill="#ffffff" stroke="#e3e3e6" stroke-width="2"/>
+<rect x="630" y="426" width="106" height="72" rx="8" fill="#ffffff" stroke="#e3e3e6" stroke-width="2"/>
+<rect x="744" y="426" width="106" height="72" rx="8" fill="#ffffff" stroke="#e3e3e6" stroke-width="2"/>
+<rect x="858" y="426" width="106" height="72" rx="8" fill="#ffffff" stroke="#e3e3e6" stroke-width="2"/>
+<rect x="402" y="426" width="448" height="72" rx="10" fill="#fbe9e6"/>
+<rect x="402" y="426" width="8" height="72" rx="4" fill="#c4321f"/>
+<text x="424" y="472" font-size="28" fill="#1d1e21">A 同学</text>
+</svg>
