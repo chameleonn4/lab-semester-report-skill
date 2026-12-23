@@ -32,8 +32,9 @@ for _stream in (sys.stdout, sys.stderr):
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE = os.path.join(HERE, "..", "assets", "template.html")
 
-FIELD_ORDER = ["起点与目标", "做成了什么", "学到了什么", "关键做法", "效果", "证据"]
-REQUIRED_FIELDS = ["起点与目标", "做成了什么", "关键做法", "证据"]
+FIELD_ORDER = ["起点与目标", "做了什么", "学到了什么", "具体工作", "难点与尝试", "进展与结果", "证据"]
+REQUIRED_FIELDS = ["起点与目标", "做了什么", "具体工作", "证据"]
+WORK_STATUSES = ("已完成", "进行中", "未完成", "已停止")
 DONE = ("按期完成", "提前完成", "延期完成", "已完成")
 STATUSES = DONE + ("进行中", "未完成", "已取消")
 STATUS_ICON = {"按期完成": "✓", "提前完成": "✓", "延期完成": "✓", "已完成": "✓",
@@ -43,7 +44,7 @@ PLACEHOLDER = re.compile(r"待补充|待确认|TODO|TBD|\?\?\?|XXX")
 THEMES = {"paper": "宣纸朱砂", "ocean": "海盐蓝", "forest": "松烟绿", "amber": "琥珀橙",
           "graphite": "石墨红", "midnight": "夜航蓝"}
 RADAR_AXES = [("肝度", "投入"), ("交付力", "完成计划"), ("硬核度", "任务难度"),
-              ("产出力", "成果数量"), ("好奇心", "涉猎广度"), ("影响力", "被别人用上")]
+              ("产出力", "工作数量"), ("好奇心", "涉猎广度"), ("影响力", "被别人用上")]
 
 # Reference geometry: 1280 x 720 projector, body text 26 px, line height 1.6 (see template.html).
 FS = 26.0
@@ -328,13 +329,13 @@ def figure_html(im, base, fallback_alt):
     return frame + ('<p class="cap">%s</p>' % cap_text if cap_text else "")
 
 
-def build_achievements(data, base):
+def build_works(data, base):
     slides, index = [], []
-    achs = data["achievements"]
-    for k, a in enumerate(achs, 1):
+    works = data["works"]
+    for k, a in enumerate(works, 1):
         title = a.get("title") or ""
         if not title:
-            raise ValueError("第 %d 个主要成果缺少 title" % k)
+            raise ValueError("第 %d 个主要工作缺少 title" % k)
         fields = a.get("fields") or {}
         unknown = [x for x in fields if x not in FIELD_ORDER]
         if unknown:
@@ -349,23 +350,23 @@ def build_achievements(data, base):
         if not images:
             warn("「%s」没有配图：先在 images.md 里找，找不到就请作者补一张，或征得同意后生成示意图" % title)
         hero = bool(images) and a.get("hero", True)
-        tag0 = "主要成果 · %d / %d" % (k, len(achs)) + (" · " + a["project"] if a.get("project") else "")
+        tag0 = "主要工作 · %d / %d" % (k, len(works)) + "".join(" · " + a[x] for x in ("project", "status") if a.get(x))
         first = None
         if hero:
-            done = fields["做成了什么"]
+            done = fields["做了什么"]
             if units(text_of(done)) > 120:
-                warn("「%s」的「做成了什么」超过 120 字，放在大图页会挤，建议压缩到两三句" % title)
-            body = '<div class="hero-text"><strong>做成了什么</strong>%s</div><figure class="hero-fig">%s</figure>' % (
+                warn("「%s」的「做了什么」超过 120 字，放在大图页会挤，建议压缩到两三句" % title)
+            body = '<div class="hero-text"><strong>做了什么</strong>%s</div><figure class="hero-fig">%s</figure>' % (
                 rich(done), figure_html(images[0], base, title))
-            first = Slide("hero", title, tag0, body, "ach%d" % k, notes=a.get("notes"))
+            first = Slide("hero", title, tag0, body, "work%d" % k, notes=a.get("notes"))
             slides.append(first)
         if not text_of(fields.get("学到了什么", "")).strip():
             warn("「%s」没有「学到了什么」：先起草一段给作者确认；作者确认没有要写的再省略" % title)
         items = []
-        # 做成了什么 opens the image page, so 学到了什么 leads the next page to stay right behind it.
+        # 做了什么 opens the image page, so 学到了什么 leads the next page to stay right behind it.
         order = ["学到了什么"] + [f for f in FIELD_ORDER if f != "学到了什么"] if hero else FIELD_ORDER
         for f in order:
-            if f not in fields or not text_of(fields[f]).strip() or (hero and f == "做成了什么"):
+            if f not in fields or not text_of(fields[f]).strip() or (hero and f == "做了什么"):
                 continue
             v = fields[f]
             if PLACEHOLDER.search(text_of(v)):
@@ -386,7 +387,7 @@ def build_achievements(data, base):
                 kind = "half" if lines_of(v, HALF_CPL) <= 6 else "wide"
             items.append({"label": f, "value": v, "kind": kind, "extra_html": extra_html,
                           "cost": field_cost(kind, f, v, extra_px)})
-            if f == "关键做法" and a.get("milestones"):
+            if f == "具体工作" and a.get("milestones"):
                 ms = a["milestones"]
                 if len(ms) > 5:
                     warn("「%s」的关键节点超过 5 个，投屏会挤，建议精简" % title)
@@ -399,14 +400,14 @@ def build_achievements(data, base):
                 warn("「%s」的「%s」单独一页也可能放不下，考虑删减或拆成两段" % (title, page[0]["label"]))
             cont = bool(pi or hero)
             s = Slide("grid", title + ("（续）" if cont else ""), tag0 + (" · 续" if cont else ""),
-                      "".join(render_item(it) for it in widen_orphans(page)), "ach%d" % k,
+                      "".join(render_item(it) for it in widen_orphans(page)), "work%d" % k,
                       notes=a.get("notes") if first is None else None)
             s.fill = h / cap
             slides.append(s)
             first = first or s
         for im in images[1 if hero else 0:]:
             slides.append(Slide("visual", im.get("title") or (title + "：配图"), tag0 + " · 配图",
-                                figure_html(im, base, title), "ach%d" % k))
+                                figure_html(im, base, title), "work%d" % k))
         index.append((first, title, a))
     return slides, index
 
@@ -415,16 +416,30 @@ def table_slides(section, title, tag, head, cols, rows, notes=None):
     """rows: list of lists of (html, plain_text) per column; cols: relative widths."""
     widths = [FULL_W * c for c in cols]
     cap = CONTENT_H - TLINE - FS
-    out, cur, used = [], [], 0.0
-    for r in rows:
-        h = max(lines_of(txt, cpl_for(w - TFS * 0.8, TFS)) for (_, txt), w in zip(r, widths)) * TLINE + TFS * 1.0 + 1
-        if cur and used + h > cap:
-            out.append((cur, used))
-            cur, used = [], 0.0
-        cur.append(r)
-        used += h
-    if cur:
-        out.append((cur, used))
+    heights = [max(lines_of(txt, cpl_for(w - TFS * 0.8, TFS)) for (_, txt), w in zip(r, widths)) * TLINE + TFS * 1.0 + 1 for r in rows]
+
+    def split(limit):
+        pages, cur, used = [], [], 0.0
+        for r, h in zip(rows, heights):
+            if cur and used + h > limit:
+                pages.append((cur, used))
+                cur, used = [], 0.0
+            cur.append(r)
+            used += h
+        if cur:
+            pages.append((cur, used))
+        return pages
+
+    out = split(cap)
+    if len(out) > 1:  # spread rows evenly over the same number of slides
+        lo, hi = sum(heights) / len(out), cap
+        for _ in range(20):
+            mid = (lo + hi) / 2
+            if len(split(mid)) <= len(out):
+                hi = mid
+            else:
+                lo = mid
+        out = split(hi)
     slides = []
     colgroup = "<colgroup>%s</colgroup>" % "".join('<col style="width:%.1f%%">' % (c * 100) for c in cols)
     thead = "<thead><tr>%s</tr></thead>" % "".join("<th>%s</th>" % esc(x) for x in head)
@@ -438,25 +453,51 @@ def table_slides(section, title, tag, head, cols, rows, notes=None):
     return slides
 
 
+def build_workload(data):
+    """One row per piece of work, main and other, in the same columns for every author."""
+    rows = []
+    for w in data["works"] + (data.get("other_works") or []):
+        t, st, wl = w.get("title", ""), w.get("status"), w.get("workload") or {}
+        if st not in WORK_STATUSES:
+            raise ValueError("「%s」的 status 需要是：%s" % (t, "、".join(WORK_STATUSES)))
+        days = wl.get("days")
+        if days is not None and (isinstance(days, bool) or not isinstance(days, (int, float)) or days <= 0):
+            raise ValueError("「%s」的 workload.days 需要是大于 0 的数字，不知道就不写" % t)
+        missing = [k for k in ("time", "amount", "basis") if not str(wl.get(k) or "").strip()]
+        if missing:
+            warn("「%s」的 workload 缺少 %s，工作量统计里会显示「—」" % (t, "、".join(missing)))
+        for v in wl.values():
+            if PLACEHOLDER.search(str(v)):
+                warn("「%s」的工作量还有待补充内容" % t)
+        amount, basis = str(wl.get("amount") or "—"), "依据：%s" % (wl.get("basis") or "—")
+        short = [str(wl.get("time") or "—"), "%g 天" % days if days else "—", st]
+        row = [(tidy(t), t)] + [('<span class="nw">%s</span>' % esc(v) if units(v) <= 7 else tidy(v), v) for v in short]
+        row.insert(3, (tidy(amount) + '<span class="sub">%s</span>' % tidy(basis), amount + "\n" + basis))
+        rows.append(row)
+    return table_slides("workload", "工作量统计", "工作量统计 · %d 项工作" % len(rows),
+                        ["工作", "时间", "投入", "工作量", "状态"], [0.24, 0.14, 0.10, 0.41, 0.11], rows,
+                        notes=(data.get("notes") or {}).get("workload"))
+
+
 def build_others(data):
-    items = data.get("other_achievements") or []
+    items = data.get("other_works") or []
     if not items:
         return []
     rows = []
     learned = any(text_of(o.get("学到了什么", "")).strip() for o in items)  # the column appears only when used
     for o in items:
-        t, r, e = o.get("title", ""), o.get("做成了什么", ""), o.get("证据", "")
+        t, r, e = o.get("title", ""), o.get("做了什么", ""), o.get("证据", "")
         l = o.get("学到了什么", "")
         if not (t and r and e):
-            raise ValueError("其他成果每项需要 title、做成了什么、证据：%s" % (t or r))
+            raise ValueError("其他工作每项需要 title、做了什么、证据：%s" % (t or r))
         for v in (r, l, e):
             if PLACEHOLDER.search(v):
-                warn("其他成果「%s」还有待补充内容" % t)
+                warn("其他工作「%s」还有待补充内容" % t)
         rows.append([(esc(v), v) for v in ((t, r, l, e) if learned else (t, r, e))])
-    head, cols = ["事项", "做成了什么", "证据"], [0.26, 0.44, 0.30]
+    head, cols = ["事项", "做了什么", "证据"], [0.26, 0.44, 0.30]
     if learned:
-        head, cols = ["事项", "做成了什么", "学到了什么", "证据"], [0.18, 0.30, 0.30, 0.22]
-    return table_slides("others", "其他成果", "其他成果 · %d 项" % len(items), head, cols, rows,
+        head, cols = ["事项", "做了什么", "学到了什么", "证据"], [0.18, 0.30, 0.30, 0.22]
+    return table_slides("others", "其他工作", "其他工作 · %d 项" % len(items), head, cols, rows,
                         notes=(data.get("notes") or {}).get("others"))
 
 
@@ -482,7 +523,7 @@ def build_gantt(data):
     def month_label(t):
         return "%d月" % t.month
 
-    ach_titles = [a.get("title", "") for a in data["achievements"]]
+    work_titles = [a.get("title", "") for a in data["works"]]
     stats = {"planned": 0, "planned_done": 0, "unplanned": 0, "cancelled": 0, "ongoing": 0, "undone": 0}
     rows, groups_seen = [], set()
     for t in g["tasks"]:
@@ -540,9 +581,9 @@ def build_gantt(data):
         elif status == "进行中" and a0:
             tip.append("实际：%s 开始，进行中" % md(a0))
         tip.append("状态：%s%s" % (status, "" if plan else "（计划外）"))
-        ref = t.get("achievement")
-        if isinstance(ref, int) and 1 <= ref <= len(ach_titles):
-            tip.append("对应成果：%s" % ach_titles[ref - 1])
+        ref = t.get("work")
+        if isinstance(ref, int) and 1 <= ref <= len(work_titles):
+            tip.append("对应工作：%s" % work_titles[ref - 1])
         if t.get("note"):
             tip.append(t["note"])
         rows.append(("task", (name, bars, st, status in ("未完成", "已取消"), tip, t, bool(plan))))
@@ -646,12 +687,12 @@ def build_next(data):
         return []
     rows = []
     for p in plans:
-        t, goal, done, when = p.get("title", ""), p.get("目标", ""), p.get("怎样算干成", ""), p.get("时间节点", "")
+        t, goal, done, when = p.get("title", ""), p.get("目标", ""), p.get("怎样算完成", ""), p.get("时间节点", "")
         if not (t and done):
-            raise ValueError("下学期计划每项需要 title 和 怎样算干成：%s" % t)
+            raise ValueError("下学期计划每项需要 title 和 怎样算完成：%s" % t)
         first = esc(t) + ('<span class="sub">%s</span>' % esc(goal) if goal else "")
         rows.append([(first, t + "\n" + goal), (rich(done), done), (esc(when) if when else "—", when or "—")])
-    return table_slides("next", "下学期计划", "下学期计划 · %d 项" % len(plans), ["要干成的事", "怎样算干成", "时间节点"],
+    return table_slides("next", "下学期计划", "下学期计划 · %d 项" % len(plans), ["要做的事", "怎样算完成", "时间节点"],
                         [0.38, 0.44, 0.18], rows, notes=(data.get("notes") or {}).get("next"))
 
 
@@ -767,11 +808,17 @@ def build_wall(data):
 def suggest_radar(data, stats):
     """Suggested scores with their basis; the author confirms or adjusts each one."""
     out = []
-    if stats and stats.get("workdays"):
+    total = data.get("workload") or {}
+    if total.get("days"):
+        d0, d1 = date.fromisoformat(data["period"]["start"]), min(date.fromisoformat(data["period"]["end"]), date.fromisoformat(data["report_date"]))
+        wd = (stats or {}).get("workdays") or sum((d0 + timedelta(days=k)).weekday() < 5 for k in range((d1 - d0).days + 1))
+        out.append(("肝度", "投入", min(100, round(total["days"] / max(1, wd) * 100)),
+                    "有记录的投入 %g 天 / 学期 %d 个工作日%s" % (total["days"], wd, "（%s）" % total["basis"] if total.get("basis") else "")))
+    elif stats and stats.get("workdays"):
         a, wd = stats["active_days"], stats["workdays"]
         out.append(("肝度", "投入", min(100, round(a / wd * 100)), "和 Agent 一起干活 %d 天 / 学期 %d 个工作日" % (a, wd)))
     else:
-        out.append(("肝度", "投入", None, "需要 stats.json（scan 生成）"))
+        out.append(("肝度", "投入", None, "需要 workload.days 或 stats.json（scan 生成）"))
     tasks = ((data.get("gantt") or {}).get("tasks")) or []
     planned = [t for t in tasks if t.get("plan") and t.get("status") != "已取消"]
     if planned:
@@ -783,14 +830,14 @@ def suggest_radar(data, stats):
         out.append(("交付力", "完成计划", score, "计划任务 %d 项：%s" % (len(planned), "，".join("%s %d" % kv for kv in cnt.items()))))
     else:
         out.append(("交付力", "完成计划", None, "需要甘特图任务"))
-    achs = data["achievements"]
-    diffs = [a["difficulty"] for a in achs if a.get("difficulty")]
+    works = data["works"]
+    diffs = [a["difficulty"] for a in works if a.get("difficulty")]
     out.append(("硬核度", "任务难度", round(sum(diffs) / len(diffs) * 20) if diffs else None,
-                "主要成果难度 %s（满分 5）" % "、".join(map(str, diffs)) if diffs else "需要每项主要成果的 difficulty"))
-    n_other = len(data.get("other_achievements") or [])
+                "主要工作难度 %s（满分 5）" % "、".join(map(str, diffs)) if diffs else "需要每项主要工作的 difficulty"))
+    n_other = len(data.get("other_works") or [])
     n_unpl = sum(1 for t in tasks if not t.get("plan") and t.get("status") == "已完成")
-    out.append(("产出力", "成果数量", min(100, 15 * len(achs) + 6 * n_other + 5 * n_unpl),
-                "主要成果 %d 项 ×15，其他成果 %d 项 ×6，计划外完成 %d 项 ×5" % (len(achs), n_other, n_unpl)))
+    out.append(("产出力", "工作数量", min(100, 15 * len(works) + 6 * n_other + 5 * n_unpl),
+                "主要工作 %d 项 ×15，其他工作 %d 项 ×6，计划外完成 %d 项 ×5" % (len(works), n_other, n_unpl)))
     skills = (data.get("wall") or {}).get("new_skills") or []
     proj = stats.get("projects_with_2plus_sessions") if stats else None
     if proj is not None:
@@ -798,22 +845,22 @@ def suggest_radar(data, stats):
                     "持续投入的项目 %d 个 ×10，新上手的技术 %d 项 ×10%s" % (proj, len(skills), "（%s）" % "、".join(skills) if skills else "")))
     else:
         out.append(("好奇心", "涉猎广度", min(100, 10 * len(skills)) if skills else None, "需要 stats.json 和 wall.new_skills"))
-    imps = [a["impact"] for a in achs if a.get("impact")]
+    imps = [a["impact"] for a in works if a.get("impact")]
     out.append(("影响力", "被别人用上", round(sum(imps) / len(imps) * 20) if imps else None,
-                "主要成果影响 %s（满分 5）" % "、".join(map(str, imps)) if imps else "需要每项主要成果的 impact"))
+                "主要工作影响 %s（满分 5）" % "、".join(map(str, imps)) if imps else "需要每项主要工作的 impact"))
     return out
 
 
 def validate_top(data):
-    for k in ("author", "semester", "period", "report_date", "achievements"):
+    for k in ("author", "semester", "period", "report_date", "works"):
         if not data.get(k):
             raise ValueError("report.json 缺少 %s" % k)
     date.fromisoformat(data["period"]["start"])
     date.fromisoformat(data["period"]["end"])
     date.fromisoformat(data["report_date"])
-    n = len(data["achievements"])
+    n = len(data["works"])
     if n > 6:
-        warn("主要成果有 %d 项，20 分钟里每项不到 3 分钟，考虑把次要的移到「其他成果」" % n)
+        warn("主要工作有 %d 项，20 分钟里每项不到 3 分钟，考虑把次要的移到「其他工作」（工作量统计里照样有）" % n)
 
 
 def build(data, base):
@@ -821,26 +868,27 @@ def build(data, base):
     author, sem = data["author"], data["semester"]
     p0, p1 = data["period"]["start"], data["period"]["end"]
     minutes = float(data.get("minutes") or 20)
-    tp = {"opening": 1.5, "others": 1.5, "gantt": 2.5, "next": 2.0, "wall": 1.0, "closing": 0.0}
+    tp = {"opening": 1.5, "workload": 1.5, "others": 1.5, "gantt": 2.5, "next": 2.0, "wall": 1.0, "closing": 0.0}
     tp.update(data.get("time_plan") or {})
     theme = data.get("theme") or "paper"
     if theme not in THEMES:
         raise ValueError("theme 只能是：%s" % "、".join("%s（%s）" % kv for kv in THEMES.items()))
 
-    ach_slides, index = build_achievements(data, base)
+    work_slides, index = build_works(data, base)
+    workload_slides = build_workload(data)
     other_slides = build_others(data)
     gantt_slides, gstats = build_gantt(data)
     next_slides = build_next(data)
     wall_slides = build_wall(data)
 
     # time plan
-    sec_min = {"opening": tp["opening"]}
-    fixed = tp["opening"] + (tp["others"] if other_slides else 0) + (tp["gantt"] if gantt_slides else 0) + (tp["next"] if next_slides else 0) + (tp["wall"] if wall_slides else 0)
-    given = sum(float(a.get("minutes") or 0) for a in data["achievements"])
-    free = [a for a in data["achievements"] if not a.get("minutes")]
+    sec_min = {"opening": tp["opening"], "workload": tp["workload"]}
+    fixed = tp["opening"] + tp["workload"] + (tp["others"] if other_slides else 0) + (tp["gantt"] if gantt_slides else 0) + (tp["next"] if next_slides else 0) + (tp["wall"] if wall_slides else 0)
+    given = sum(float(a.get("minutes") or 0) for a in data["works"])
+    free = [a for a in data["works"] if not a.get("minutes")]
     left = max(0.0, minutes - fixed - given)
-    for k, a in enumerate(data["achievements"], 1):
-        sec_min["ach%d" % k] = float(a.get("minutes") or (left / len(free) if free else 0))
+    for k, a in enumerate(data["works"], 1):
+        sec_min["work%d" % k] = float(a.get("minutes") or (left / len(free) if free else 0))
     if other_slides:
         sec_min["others"] = tp["others"]
     if gantt_slides:
@@ -856,9 +904,10 @@ def build(data, base):
 
     # cover + overview
     sections = [("overview", "学期概览", tp["opening"])]
-    sections.append(("ach1", "主要成果（%d 项）" % len(index), sum(sec_min["ach%d" % k] for k in range(1, len(index) + 1))))
+    sections.append(("workload", "工作量统计", tp["workload"]))
+    sections.append(("work1", "主要工作（%d 项）" % len(index), sum(sec_min["work%d" % k] for k in range(1, len(index) + 1))))
     if other_slides:
-        sections.append(("others", "其他成果", sec_min["others"]))
+        sections.append(("others", "其他工作", sec_min["others"]))
     if gantt_slides:
         sections.append(("gantt", "甘特图对照", sec_min["gantt"]))
     if next_slides:
@@ -876,9 +925,13 @@ def build(data, base):
     cover = Slide("cover", "封面", "SEMESTER REPORT · " + sem, cover_body, "opening", notes=(data.get("notes") or {}).get("cover"))
     cover.h2 = title
 
-    stat_tiles = [("%d" % len(index), "项主要成果")]
-    if data.get("other_achievements"):
-        stat_tiles.append(("%d" % len(data["other_achievements"]), "项其他成果"))
+    stat_tiles = [("%d" % len(index), "项主要工作")]
+    if data.get("other_works"):
+        stat_tiles.append(("%d" % len(data["other_works"]), "项其他工作"))
+    if (data.get("workload") or {}).get("days"):
+        stat_tiles.append(("%g 天" % data["workload"]["days"], "有记录的投入"))
+        if not data["workload"].get("basis"):
+            warn("workload.days 没有写 basis：这个数字怎么来的要能说清楚")
     if gstats and gstats["planned"]:
         stat_tiles.append(("%d / %d" % (gstats["planned_done"], gstats["planned"]), "甘特图计划任务完成"))
     if gstats and gstats["unplanned"]:
@@ -889,12 +942,12 @@ def build(data, base):
         warn("概览页数字超过 6 个，建议只留最重要的")
     ov = '<div class="stats" style="--n:%d">%s</div>' % (len(stat_tiles), "".join('<div class="stat"><b>%s</b><span>%s</span></div>' % (esc(v), esc(l)) for v, l in stat_tiles))
     ov += '<div class="index" style="--rows:%d">%s</div>' % ((len(index) + 1) // 2, "".join(
-        '<button type="button" data-go="@ach%d"><i>%02d</i><span>%s</span><em>%s 分钟</em></button>' % (
-            k, k, esc(t), ("%.1f" % sec_min["ach%d" % k]).rstrip("0").rstrip(".")) for k, (_, t, a) in enumerate(index, 1)))
+        '<button type="button" data-go="@work%d"><i>%02d</i><span>%s</span><em>%s 分钟</em></button>' % (
+            k, k, esc(t), ("%.1f" % sec_min["work%d" % k]).rstrip("0").rstrip(".")) for k, (_, t, a) in enumerate(index, 1)))
     overview = Slide("cover", "学期概览", "学期概览", ov, "overview", notes=(data.get("notes") or {}).get("overview"))
-    overview.h2 = "这学期干成的事"
+    overview.h2 = "这学期干了什么"
 
-    slides = [cover, overview] + ach_slides + other_slides + gantt_slides + next_slides + wall_slides
+    slides = [cover, overview] + workload_slides + work_slides + other_slides + gantt_slides + next_slides + wall_slides
     if data.get("closing") and not wall_slides:
         c = Slide("cover", "结束", "", '<p class="big">%s</p>' % esc(data["closing"]), "closing", cls="closing")
         c.h2 = ""

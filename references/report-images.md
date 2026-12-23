@@ -1,19 +1,19 @@
 # Report Images
 
-A semester talk with only text is tiring to watch. Aim for at least one image for each main achievement. The first image becomes the achievement's opening page: `做成了什么` in large text on the left and the image on the right. Further images get their own pages.
+A semester talk with only text is tiring to watch. Aim for at least one image for each main piece of work. The first image becomes its opening page: `做了什么` in large text on the left and the image on the right. Further images get their own pages.
 
 ## Where images come from, in order
 
-1. **The conversations.** `scan` copies images from the selected agents into `images/` and lists them in `images.md`, with origin (用户上传, Agent 截图, or a local image file mentioned in a message), size, time, session and the user message just before it. Use the project grouping and the context line to find candidates for each achievement, then open the image files and look at them. Good candidates: a working interface, a result plot or table, an architecture diagram, a photo of the setup, a deployed page.
+1. **The conversations.** `scan` copies images from the selected agents into `images/` and lists them in `images.md`, with origin (用户上传, Agent 截图, or a local image file mentioned in a message), size, time, session and the user message just before it. Use the project grouping and the context line to find candidates for each piece of work, then open the image files and look at them. Good candidates: a working interface, a result plot or table, an architecture diagram, a photo of the setup, a deployed page.
    Weekly reports are the second place to look: `weekly` saves their pictures to `weekly-images/` and lists them in `weekly.md`. The author already approved those for a report.
 2. **The author.** If nothing fits, describe the image that would help and ask the author for it. Be specific: "mi-bench 的结果对比图，横轴是模型、纵轴是准确率" or "GPU 预约页面的截图，最好能看到一周的占用".
-3. **A chart from confirmed numbers.** When the achievement has confirmed numbers, offer to draw a chart (SVG or PNG). Plot only the confirmed values and label units.
+3. **A chart from confirmed numbers.** When the work has confirmed numbers, offer to draw a chart (SVG or PNG). Plot only the confirmed values and label units.
 4. **An AI-generated 示意图.** If there is really nothing, offer to generate an illustrative image with the host's image tool. Base it on confirmed content and set `"schematic": true` so the caption is labelled 示意图. If the host has no image generation, say so and ask the author to provide one or skip.
 
 Collect all choices in one round, for example:
 
 ```text
-配图建议（每项成果尽量一张）：
+配图建议（每项主要工作尽量一张）：
 ① 统一评测流程：对话里有一张流水线图（images/20261021_claude_7f3c9a10_02.png），可以直接用
 ② 复现基线：没找到合适的图。可以用你确认的三组准确率画一张对比图
 ③ 时频注意力模型：对话里有一张消融实验的结果截图（images/20261208_codex_9e02b4c1_05.png）
@@ -47,4 +47,4 @@ Respect the author's choices. An image they decline stays out.
 ]
 ```
 
-`caption` is shown under the image (keep it short); `alt` describes the image for screen readers; `source` adds a short credit; `schematic: true` adds the 示意图 label. Set `"hero": false` on an achievement to keep its first image off the opening page.
+`caption` is shown under the image (keep it short); `alt` describes the image for screen readers; `source` adds a short credit; `schematic: true` adds the 示意图 label. Set `"hero": false` on a piece of work to keep its first image off the opening page.

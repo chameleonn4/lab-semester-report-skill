@@ -2,9 +2,11 @@
 
 These notes explain the skill's design for the person maintaining it. They are not part of the report workflow and should not be shown to report authors during ordinary use.
 
-## Why "got done" instead of "did"
+## Why "did" instead of "got done"
 
-The weekly report records effort, including attempts that failed. A semester report is the place to show results. Restricting achievements to finished, checkable outputs keeps 20 minutes focused and makes the talk easy to question: every achievement has evidence. Unfinished work is not hidden; it appears honestly as a Gantt status and in next semester's plan.
+The first version reported only finished, checkable outputs. In December 2026 the supervisor changed the goal: the semester report should show the work people put in, because it is used to tally effort for the semester's performance review. So unfinished, failed and stopped work is included with its true status, and a workload table gives every report the same columns (time, days, amount, status, basis).
+
+Because the numbers may affect reviews, each one carries its basis, days mean dates with a record and never become hours, and overlapping days are not added up. The skill deliberately gives no performance score: how to weigh effort is the supervisor's decision. The radar stays as a playful ending and says it is not a score.
 
 ## Why a script reads the history
 
@@ -28,4 +30,4 @@ A semester is long; ending with something personal makes the talk memorable and 
 
 ## Why images are pushed harder than in the weekly report
 
-A 20-minute talk of text is tiring. Each achievement opens with its result beside an image. The conversations often already contain the best images (screenshots the author shared, result plots the agent produced), so the scanner extracts them; only when none fit does the skill ask the author or offer a labelled 示意图.
+A 20-minute talk of text is tiring. Each main piece of work opens with what was done beside an image. The conversations often already contain the best images (screenshots the author shared, result plots the agent produced), so the scanner extracts them; only when none fit does the skill ask the author or offer a labelled 示意图.

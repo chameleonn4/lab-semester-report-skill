@@ -28,18 +28,18 @@ Run `python scripts/build_report.py report.json --suggest-radar <scan>/stats.jso
 
 | Axis | Sub-label | Suggested score | Source |
 | --- | --- | --- | --- |
-| 肝度 | 投入 | active days ÷ workdays × 100 (max 100) | `stats.json`: days with agent activity in the semester |
+| 肝度 | 投入 | days with recorded work ÷ workdays × 100 (max 100) | top-level `workload.days` in `report.json`; without it, active days in `stats.json` |
 | 交付力 | 完成计划 | average over planned Gantt tasks except cancelled ones: 按期/提前/已完成 = 1, 延期完成 = 0.8, 进行中 = 0.4, 未完成 = 0; × 100 | Gantt statuses |
-| 硬核度 | 任务难度 | average `difficulty` of main achievements × 20 | ratings below |
-| 产出力 | 成果数量 | 15 × main + 6 × other achievements + 5 × finished unplanned tasks (max 100) | report content |
+| 硬核度 | 任务难度 | average `difficulty` of main work × 20 | ratings below |
+| 产出力 | 工作数量 | 15 × main + 6 × other work + 5 × finished unplanned tasks (max 100) | report content |
 | 好奇心 | 涉猎广度 | 10 × projects with two or more sessions + 10 × `wall.new_skills` (max 100) | `stats.json` and new skills |
-| 影响力 | 被别人用上 | average `impact` of main achievements × 20 | ratings below |
+| 影响力 | 被别人用上 | average `impact` of main work × 20 | ratings below |
 
-The formulas give a reasonable starting point, not a verdict. Agent activity misses work done without agents (lab bench, reading, writing by hand), so 肝度 may be too low for some authors. Adjust with the author and update `basis` to say why, for example `和 Agent 一起干活 41 天，另有约 20 天在实验室采数据`.
+The radar is for fun. It is not a performance score, and the supervisor's tally should use the 工作量统计 table instead. The formulas give a reasonable starting point, not a verdict. Agent activity misses work done without agents (lab bench, reading, writing by hand), so 肝度 may be too low for some authors. Adjust with the author and update `basis` to say why, for example `和 Agent 一起干活 41 天，另有约 20 天在实验室采数据`.
 
 The author may rename axes to fit their semester (for example 动手力 / 实验次数) if each still has a clear basis. Keep six.
 
-### Difficulty rubric (`difficulty`, per main achievement)
+### Difficulty rubric (`difficulty`, per main piece of work)
 
 | Score | Meaning |
 | --- | --- |
@@ -49,7 +49,7 @@ The author may rename axes to fit their semester (for example 动手力 / 实验
 | 4 | No ready recipe: own design or method, several failed attempts before it worked. |
 | 5 | Research-level: a new method or result, or a system others had not managed to build. |
 
-### Impact rubric (`impact`, per main achievement)
+### Impact rubric (`impact`, per main piece of work)
 
 | Score | Meaning |
 | --- | --- |
@@ -59,7 +59,7 @@ The author may rename axes to fit their semester (for example 动手力 / 实验
 | 4 | The group uses it regularly. |
 | 5 | Used outside the lab: published, accepted, or adopted by outside users. |
 
-Show the proposed rating with a one-line reason for each achievement and let the author confirm.
+Show the proposed rating with a one-line reason for each one and let the author confirm.
 
 ## Fun facts
 
