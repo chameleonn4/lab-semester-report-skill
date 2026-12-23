@@ -21,7 +21,7 @@ Do not count as achievements: attempts without a result, work still in progress,
 1. Go through `overview.md` project by project. For each project, ask: what did the author set out to do here, and what exists now that did not exist before?
 2. Merge sessions and agents that served the same goal and output. Split only when there are separate goals, separate outputs, or clearly different methods. Do not split by date, session or tool.
 3. Look for completion signals: tests passing, a merged PR or release, "跑通了", results tables, a later session that builds on the output, a group-meeting deck, the user thanking the agent and moving on. Look also for signs it did not finish: the topic stops abruptly, the last messages are errors, a later session restarts the same task.
-4. Cross-check with weekly reports, the Gantt chart and files the author points to. Chat statements and plans are leads, not proof.
+4. Go through every weekly report as well ([weekly-reports.md](weekly-reports.md)): add completed work the history does not show, and cross-check results. Then check the Gantt chart and files the author points to. Chat statements, weekly reports and plans are leads, not proof.
 5. Write each candidate as one line: what got done, in plain words, plus the evidence that points to it. Keep the source session references so you can come back to them.
 
 ## Presenting the list

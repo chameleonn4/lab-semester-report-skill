@@ -32,7 +32,7 @@ python scripts/collect_agent_history.py scan --since 2026-09-01 --until 2027-01-
 # 3. Read one session in full (ids come from overview.md / index.md; a prefix is enough)
 python scripts/collect_agent_history.py show codex:01a19127 --since 2026-09-01 --until 2027-01-10 --tz +08:00
 
-# 4. Text of past weekly reports (HTML files made by the weekly-report skill)
+# 4. Text and pictures of past weekly reports (HTML, PDF, Markdown); see weekly-reports.md
 python scripts/collect_agent_history.py weekly --dir "D:/周报" --since 2026-09-01 --until 2027-01-10 --out <scan folder>/weekly.md
 ```
 

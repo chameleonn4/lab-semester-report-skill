@@ -5,6 +5,7 @@ A semester talk with only text is tiring to watch. Aim for at least one image fo
 ## Where images come from, in order
 
 1. **The conversations.** `scan` copies images from the selected agents into `images/` and lists them in `images.md`, with origin (用户上传, Agent 截图, or a local image file mentioned in a message), size, time, session and the user message just before it. Use the project grouping and the context line to find candidates for each achievement, then open the image files and look at them. Good candidates: a working interface, a result plot or table, an architecture diagram, a photo of the setup, a deployed page.
+   Weekly reports are the second place to look: `weekly` saves their pictures to `weekly-images/` and lists them in `weekly.md`. The author already approved those for a report.
 2. **The author.** If nothing fits, describe the image that would help and ask the author for it. Be specific: "mi-bench 的结果对比图，横轴是模型、纵轴是准确率" or "GPU 预约页面的截图，最好能看到一周的占用".
 3. **A chart from confirmed numbers.** When the achievement has confirmed numbers, offer to draw a chart (SVG or PNG). Plot only the confirmed values and label units.
 4. **An AI-generated 示意图.** If there is really nothing, offer to generate an illustrative image with the host's image tool. Base it on confirmed content and set `"schematic": true` so the caption is labelled 示意图. If the host has no image generation, say so and ask the author to provide one or skip.
