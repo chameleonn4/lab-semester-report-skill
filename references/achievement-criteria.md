@@ -47,7 +47,7 @@ The author can answer like `主要 1 2 4，其他 5，3 删掉，再加上通过
 ## Main versus other achievements
 
 - **Main achievements (主要成果)**: 3–5 items for a 20-minute talk, each with its own pages and image. Prefer work with clear results and evidence, work that took a large share of the semester, and work others use.
-- **Other achievements (其他成果)**: smaller finished items in one table, each with `做成了什么` and `证据`.
+- **Other achievements (其他成果)**: smaller finished items in one table, each with `做成了什么` and `证据`, plus an optional one-sentence `学到了什么`.
 - More than six main achievements leaves under three minutes each; the build script warns about it.
 
 ## Fields for a main achievement
@@ -56,10 +56,10 @@ The author can answer like `主要 1 2 4，其他 5，3 删掉，再加上通过
 | --- | --- | --- |
 | `起点与目标` | yes | Where things stood at the start and what the author wanted to get done. |
 | `做成了什么` | yes | The result, first and concrete. Two or three sentences; it is the big text on the image page. |
+| `学到了什么` | expected | The author's approved first-person reflection, shown right after `做成了什么`. Leave it out only when the author confirms there is nothing to record. |
 | `关键做法` | yes | The two to four decisions or methods that made it work. A list is fine. |
 | `效果` | no | What changed because of it: who uses it, what number moved. |
 | `证据` | yes | Commit, release, results file, deployed address, meeting notes, paper id. |
-| `学到了什么` | no | The author's approved first-person reflection. |
 | `关键节点` (milestones) | no | 2–5 dated steps when the path matters. |
 
 Ratings for the radar (`difficulty`, `impact`, 1–5) are confirmed per main achievement; see [keyword-wall.md](keyword-wall.md).

@@ -21,7 +21,7 @@ On a projector shining on a white wall, light themes are safer: a dark backgroun
 
 - 16:9 slides that fill the window; desktop and fullscreen use the full width.
 - Body text starts at 26 px at 1280×720 and grows with the screen (each slide fits its text to the space). Tables and the Gantt chart start at about 24 px. Line height is 1.6 with generous gaps between fields, so slides read as a few blocks, not a wall of text.
-- Page types: cover; overview (number tiles and section index); image page (`做成了什么` beside the first image); field pages (one block per field, two columns where they fit); extra image pages; tables (other achievements, plan changes, next semester); Gantt chart; keyword wall.
+- Page types: cover; overview (number tiles and section index); image page (`做成了什么` beside the first image); field pages (`学到了什么` first, then one block per field, two columns where they fit); extra image pages; tables (other achievements, plan changes, next semester); Gantt chart; keyword wall.
 - Long content continues on a new page marked （续）. Text is never shrunk below the minimum to squeeze it in.
 - Every page shows the author, date and page number. The bottom bar has a timer, the planned finish time for the current page, progress, and previous/next buttons.
 

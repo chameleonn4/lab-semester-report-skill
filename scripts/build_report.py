@@ -32,7 +32,7 @@ for _stream in (sys.stdout, sys.stderr):
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE = os.path.join(HERE, "..", "assets", "template.html")
 
-FIELD_ORDER = ["起点与目标", "做成了什么", "关键做法", "效果", "证据", "学到了什么"]
+FIELD_ORDER = ["起点与目标", "做成了什么", "学到了什么", "关键做法", "效果", "证据"]
 REQUIRED_FIELDS = ["起点与目标", "做成了什么", "关键做法", "证据"]
 DONE = ("按期完成", "提前完成", "延期完成", "已完成")
 STATUSES = DONE + ("进行中", "未完成", "已取消")
@@ -359,8 +359,12 @@ def build_achievements(data, base):
                 rich(done), figure_html(images[0], base, title))
             first = Slide("hero", title, tag0, body, "ach%d" % k, notes=a.get("notes"))
             slides.append(first)
+        if not text_of(fields.get("学到了什么", "")).strip():
+            warn("「%s」没有「学到了什么」：先起草一段给作者确认；作者确认没有要写的再省略" % title)
         items = []
-        for f in FIELD_ORDER:
+        # 做成了什么 opens the image page, so 学到了什么 leads the next page to stay right behind it.
+        order = ["学到了什么"] + [f for f in FIELD_ORDER if f != "学到了什么"] if hero else FIELD_ORDER
+        for f in order:
             if f not in fields or not text_of(fields[f]).strip() or (hero and f == "做成了什么"):
                 continue
             v = fields[f]
@@ -439,16 +443,21 @@ def build_others(data):
     if not items:
         return []
     rows = []
+    learned = any(text_of(o.get("学到了什么", "")).strip() for o in items)  # the column appears only when used
     for o in items:
         t, r, e = o.get("title", ""), o.get("做成了什么", ""), o.get("证据", "")
+        l = o.get("学到了什么", "")
         if not (t and r and e):
             raise ValueError("其他成果每项需要 title、做成了什么、证据：%s" % (t or r))
-        for v in (r, e):
+        for v in (r, l, e):
             if PLACEHOLDER.search(v):
                 warn("其他成果「%s」还有待补充内容" % t)
-        rows.append([(esc(t), t), (esc(r), r), (esc(e), e)])
-    return table_slides("others", "其他成果", "其他成果 · %d 项" % len(items), ["事项", "做成了什么", "证据"],
-                        [0.26, 0.44, 0.30], rows, notes=(data.get("notes") or {}).get("others"))
+        rows.append([(esc(v), v) for v in ((t, r, l, e) if learned else (t, r, e))])
+    head, cols = ["事项", "做成了什么", "证据"], [0.26, 0.44, 0.30]
+    if learned:
+        head, cols = ["事项", "做成了什么", "学到了什么", "证据"], [0.18, 0.30, 0.30, 0.22]
+    return table_slides("others", "其他成果", "其他成果 · %d 项" % len(items), head, cols, rows,
+                        notes=(data.get("notes") or {}).get("others"))
 
 
 def build_gantt(data):
@@ -539,18 +548,30 @@ def build_gantt(data):
         rows.append(("task", (name, bars, st, status in ("未完成", "已取消"), tip, t, bool(plan))))
 
     # month labels sit at the middle of each month's visible span
+    # The 汇报日 label is about 10% of the axis wide; a month label too close to it moves to the side of
+    # the month that has room, or is dropped when neither side does.
     head_axis = ""
+    now = pct(report_day) if r0 <= report_day <= r1 else None
+    gap = 10.0
     bounds = [r0] + [x for x in ticks if x > r0] + [r1 + timedelta(days=1)]
     for n in range(len(bounds) - 1):
         a, b = pct(bounds[n]), pct(bounds[n + 1])
-        if b - a >= 4.5:
-            head_axis += '<span style="left:%.2f%%">%s</span>' % (min(96.5, max(3.5, (a + b) / 2)), esc(month_label(bounds[n])))
+        if b - a < 4.5:
+            continue
+        pos = min(96.5, max(3.5, (a + b) / 2))
+        if now is not None and abs(pos - now) < gap:
+            left, right = (a + now - gap) / 2, (now + gap + b) / 2
+            options = [p for p in (left, right) if p >= a + 3 and p <= b - 3 and abs(p - now) >= gap]
+            if not options:
+                continue
+            pos = max(options, key=lambda p: abs(p - now))
+        head_axis += '<span style="left:%.2f%%">%s</span>' % (pos, esc(month_label(bounds[n])))
     if r0 <= report_day <= r1:
         head_axis += '<span class="g-now%s" style="left:%.2f%%">汇报日</span>' % (" g-end" if pct(report_day) > 92 else "", pct(report_day))
     legend = ('<div class="g-legend"><span><i class="k"><i class="k-plan"></i></i>计划区间</span>'
               '<span><i class="k"><i class="k-act"></i></i>实际完成</span>'
               '<span><i class="k"><i class="k-act k-prog"></i></i>进行中</span>'
-              + ('<span><i class="k-now"></i>汇报日</span>' if r0 <= report_day <= r1 else "")
+              # the dashed 汇报日 line is labelled on the axis; repeating it here wraps the legend onto a second line
               + '<span>时间范围 %s – %s</span></div>' % (r0.isoformat(), r1.isoformat()))
     head = '<div class="g-head"><span>任务</span><div class="g-axis">%s</div><span>状态</span></div>' % head_axis
 
@@ -728,6 +749,8 @@ def build_wall(data):
     facts = w.get("facts") or []
     if len(facts) > 4:
         warn("趣味数据超过 4 条，最后一页会挤")
+    if len(kws) > 16 or (len(facts) > 3 and data.get("closing")):
+        warn("关键词墙偏满（%d 个关键词、%d 条趣味数据）：1280×720 上关键词会自动缩小；想保持大字，可减到 16 个以内、趣味数据 3 条" % (len(kws), len(facts)))
     fact_html = "".join('<span class="fact"><b>%s</b><span>%s</span></span>' % (esc(f.get("value", "")), esc(f.get("label", "")))
                         for f in facts[:4])
     if data.get("closing"):

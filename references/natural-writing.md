@@ -19,7 +19,7 @@ The report should sound like the author telling the group what they got done thi
 
 ## 学到了什么
 
-Draft it in the author's first person from what actually happened, show it, and use it only after the author approves it or rewrites it. One or two sentences, specific to this work:
+Draft it in the author's first person from what actually happened, show it, and use it only after the author approves it or rewrites it. One or two sentences, specific to this work. It sits right after `做成了什么`, so say what doing it taught the author instead of restating the result:
 
 `我原来以为写评测脚本很简单，真正花时间的是和大家对齐"什么算同一个实验"。先把差异列清楚，后面的代码反而写得快。`
 

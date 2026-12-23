@@ -118,9 +118,9 @@ table.t{width:100%;border-collapse:collapse;font-size:.92em;line-height:1.5}
 [data-layout=wall] .content{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;align-content:stretch;gap:.5em 1.2em;line-height:1.2}
 .cloud{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:center;gap:.35em .75em;min-width:0}
 .kw{display:inline-block;white-space:nowrap;font-weight:600}
-.kw.w1{font-size:.95em;color:var(--muted);font-weight:500}.kw.w2{font-size:1.1em;color:var(--soft)}.kw.w3{font-size:1.3em}.kw.w4{font-size:1.58em;font-weight:700}.kw.w5{font-size:1.9em;font-weight:800;color:var(--accent)}
+.kw.w1{font-size:calc(.95em*var(--kws,1));color:var(--muted);font-weight:500}.kw.w2{font-size:calc(1.1em*var(--kws,1));color:var(--soft)}.kw.w3{font-size:calc(1.3em*var(--kws,1))}.kw.w4{font-size:calc(1.58em*var(--kws,1));font-weight:700}.kw.w5{font-size:calc(1.9em*var(--kws,1));font-weight:800;color:var(--accent)}
 .radar{margin:0;display:flex;align-items:center;justify-content:center;min-height:0}
-.radar svg{display:block;height:min(54svh,calc(100svh - 320px));width:auto;max-width:50vw;overflow:visible}
+.radar svg{display:block;height:calc(min(54svh,100svh - 320px)*var(--kws,1));width:auto;max-width:50vw;overflow:visible}
 .r-grid{fill:none;stroke:var(--tick);stroke-width:2}
 .r-grid.outer{stroke:var(--line)}
 .r-axis{stroke:var(--line);stroke-width:1.5}
@@ -195,11 +195,14 @@ const toc=ss.map((s,n)=>{const b=document.createElement('button');b.className='t
 // Largest body size that still fits the slide; never below FMIN on desktop.
 function fit(){const s=ss[i],c=s.querySelector('.content'),L=s.dataset.layout;c.style.removeProperty('--fs');s.style.removeProperty('--chrome');if(innerWidth<=900)return;
  stage.style.overflowY='hidden'; // measure without a scrollbar so the result does not depend on the previous slide
- if(L==='visual'||L==='hero'){const cap=s.querySelector('.cap');s.style.setProperty('--chrome',(s.scrollHeight-c.getBoundingClientRect().height+(cap?cap.offsetHeight+12:0)+10)+'px')}
+ if(L==='visual'||L==='hero'){const cap=s.querySelector('.cap');s.style.setProperty('--chrome',(s.scrollHeight-c.getBoundingClientRect().height+(cap?cap.offsetHeight+12:0)+10)+'px');
+  const over=s.scrollHeight-stage.clientHeight;if(L==='visual'&&over>0)s.style.setProperty('--chrome',(parseFloat(s.style.getPropertyValue('--chrome'))+over)+'px')}
  if(L!=='visual'){
   const max=Math.max(FMIN,Math.min(innerWidth*.03,innerHeight*.055,L==='gantt'||L==='wall'?innerHeight*.045:L==='hero'?innerHeight*.048:60));let lo=FMIN,hi=max;
   const ok=v=>{c.style.setProperty('--fs',v+'px');return s.scrollHeight<=stage.clientHeight&&c.scrollWidth<=c.clientWidth};
   if(!ok(hi)){for(let k=0;k<9;k++){const m=(lo+hi)/2;ok(m)?lo=m:hi=m}ok(Math.floor(lo*10)/10)}}
+ // keyword wall: if the body is already at its minimum and the page still overflows, shrink the keywords and the radar
+ if(L==='wall'){c.style.removeProperty('--kws');for(let k=1;k>=.55&&s.scrollHeight>stage.clientHeight;k-=.05)c.style.setProperty('--kws',k.toFixed(2))}
  stage.style.overflowY=''}
 // Presenter timer: elapsed time against the approved minute plan.
 let t0=null,acc=0,tick=null,started=false;

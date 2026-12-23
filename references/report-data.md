@@ -17,7 +17,7 @@ Relative `path` values are resolved from the folder that holds `report.json`; ab
 | `summary` | no | One sentence on the cover: the semester in a line. |
 | `highlights` | no | Extra number tiles on the overview page: `[{"value": "+4.1%", "label": "…"}]`. |
 | `achievements` | yes | Main achievements, see below. |
-| `other_achievements` | no | `[{"title", "做成了什么", "证据"}]`, shown as one table. |
+| `other_achievements` | no | `[{"title", "做成了什么", "学到了什么", "证据"}]`, shown as one table. `学到了什么` is optional; its column appears only when at least one item has it. |
 | `gantt` | no | Plan versus actual, see below. |
 | `next_plan` | no | `[{"title", "目标", "怎样算干成", "时间节点"}]`; `title` and `怎样算干成` are required. |
 | `wall` | no | Keyword wall and radar, see [keyword-wall.md](keyword-wall.md). Without it the deck ends with a plain closing slide. |
@@ -37,10 +37,10 @@ Relative `path` values are resolved from the folder that holds `report.json`; ab
   "fields": {
     "起点与目标": "…",
     "做成了什么": "…",
+    "学到了什么": "…",
     "关键做法": ["…", "…"],
     "效果": "…",
-    "证据": "…",
-    "学到了什么": "…"
+    "证据": "…"
   },
   "milestones": [{"date": "10 月", "text": "v0.1 能跑通 2a 数据集"}],
   "images": [{"path": "pipeline.svg", "caption": "…", "alt": "…", "schematic": true}],
@@ -49,10 +49,10 @@ Relative `path` values are resolved from the folder that holds `report.json`; ab
 }
 ```
 
-- `fields` accepts only the six names above. `起点与目标`, `做成了什么`, `关键做法` and `证据` are required.
-- With at least one image, the achievement opens with an image page (`做成了什么` beside the first image) and the remaining fields follow. Set `"hero": false` to turn that off.
+- `fields` accepts only the six names above. `起点与目标`, `做成了什么`, `关键做法` and `证据` are required; the check warns when `学到了什么` is missing.
+- With at least one image, the achievement opens with an image page (`做成了什么` beside the first image); `学到了什么` leads the next page and the remaining fields follow. Set `"hero": false` to turn that off.
 - `attachments` are embedded and shown as download links under `证据`. Only attach files the author approved.
-- `page_breaks_before: ["学到了什么"]` forces a field onto a new page; normally pages are balanced automatically.
+- `page_breaks_before: ["关键做法"]` forces a field onto a new page; normally pages are balanced automatically.
 - `difficulty` and `impact` (1–5) feed the radar suggestions.
 
 ## Gantt
